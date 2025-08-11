@@ -1,0 +1,56 @@
+<%- include('../views/users/navbar.ejs') %>
+
+    <!-- Page Heading -->
+    <div class="container my-4">
+        <h2 class="text-center mb-4">All Blogs</h2>
+        <div class="row g-4">
+            <% blogs.map(val=> { %>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card h-100 shadow-sm">
+                        <% if (val.image) { %>
+                            <img src="<%= val.image %>" class="card-img-top blog-image" alt="Blog Image">
+                            <% } %>
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <%= val.title %>
+                                    </h5>
+                                    <p class="card-text">
+                                        <%= val.content.substring(0, 100) %>...
+                                    </p>
+                                </div>
+                                <div class="card-footer">
+                                    <small class="text-muted">
+                                        Author: <%= val.author.name %> <br>
+                                            Date: <%= val.createdAt.toDateString() %>
+                                    </small>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <!-- Like Button -->
+                                        <form action="/users/blogs/likes?id=<%= val._id %>" method="POST" class="d-inline">
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                👍 Like (<%= val.likes.length %>)
+                                            </button>
+                                        </form>
+            
+                                        <!-- Dislike Button -->
+                                        <form action="/users/blogs/dislike?id=<%= val._id %>" method="POST" class="d-inline">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                👎 Dislike (<%= val.dislikes.length %>)
+                                            </button>
+                                        </form>
+
+                                        <a href="/users/blogs/details?id=<%= val._id %>" class="btn btn-info btn-sm">Read More</a>
+
+                                    </div>
+                                </div>
+                    </div>
+                </div>
+                <% }) %>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

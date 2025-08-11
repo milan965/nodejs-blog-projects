@@ -1,0 +1,51 @@
+<%- include('header') %>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 content">
+                <!-- Profile Info Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Profile Information</h5>
+                        <p><strong>User ID:</strong>
+                            <%= locals.user.userId %>
+                        </p>
+                        <p><strong>Name:</strong>
+                            <%= locals.user.name %>
+                        </p>
+                        <p><strong>Email:</strong>
+                            <%= locals.user.email %>
+                        </p>
+                        <p><strong>Role:</strong>
+                            <%= locals.user.role %>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dashboard Widgets -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="/users/addblog" class="text-decoration-none">
+                            <div class="card text-center shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">✏️ Add Blog</h5>
+                                    <p class="card-text">Create a new blog post and share your thoughts.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/users/viewblog" class="text-decoration-none">
+                            <div class="card text-center shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">📄 View Blogs</h5>
+                                    <p class="card-text">See all your blogs and manage them.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+<%- include('footer') %>

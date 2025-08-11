@@ -1,0 +1,103 @@
+<%- include('../users/navbar') %>
+
+<style>
+    .blog-image {
+    max-width: 400px; /* Prevents super tall images */
+    object-fit: contain; /* Crops nicely while keeping aspect ratio */
+}
+
+</style>
+
+    <div class="container my-5">
+        <!-- Blog Card -->
+        <div class="card shadow-lg">
+            <% if (singleblog.image) { %>
+                <img src="/<%= singleblog.image %>" class="card-img-top img-fluid blog-image" alt="<%= singleblog.title %>">
+                <% } %>
+                    <div class="card-body">
+                        <h2 class="card-title">
+                            <%= singleblog.title %>
+                        </h2>
+                        <p class="card-text">
+                            <%= singleblog.content %>
+                        </p>
+
+                        <div class="text-muted small">
+                            Author: <strong>
+                                <%= singleblog.author.name %>
+                            </strong> <br>
+                            Posted on: <%= singleblog.createdAt.toDateString() %>
+                        </div>
+
+                        <hr>
+
+                        <!-- Like / Dislike -->
+                        <div class="d-flex gap-2">
+                            <form action="/users/blogs/likes?id=<%= singleblog._id %>" method="POST">
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    👍 Like (<%= singleblog.likes.length %>)
+                                </button>
+                            </form>
+
+                            <form action="/users/blogs/dislike?id=<%= singleblog._id %>" method="POST">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    👎 Dislike (<%= singleblog.dislikes.length %>)
+                                </button>
+                            </form>
+
+                          
+
+                        </div>
+                    </div>
+        </div>
+
+        <hr>
+        <!--Comment-->
+        
+            <form action="/users/addcomment?blogid=<%= singleblog._id %>" method="POST" class="mb-3">
+                <textarea name="comment" class="form-control mb-2" rows="3" placeholder="Write your comment..."
+                    required></textarea>
+                <button type="submit" class="btn btn-primary">Post Comment</button>
+            </form>
+           
+        
+        <hr>
+
+        <!--Show Comment-->
+        <ul class="list-group">
+            <% if (comments.length> 0) { %>
+                <% comments.forEach(cmt=> { %>
+                    <li class="list-group-item d-flex align-items-start">
+                        <% if (cmt.user.image) { %>
+                            <img src="/<%= cmt.user.image %>" alt="Profile Image" class="rounded-circle me-3"
+                                style="width: 50px; height: 50px; object-fit: cover;">
+                            <% } else { %>
+                                <img src="/images/default-user.png" alt="Default Image" class="rounded-circle me-3"
+                                    style="width: 50px; height: 50px; object-fit: cover;">
+                                <% } %>
+        
+                                    <div>
+                                        <strong>
+                                            <%= cmt.user.name %>
+                                        </strong>
+                                        <small class="text-muted"> - <%= cmt.createdAt.toDateString() %></small>
+                                        <p class="mb-0">
+                                            <%= cmt.text %>
+                                        </p>
+                                    </div>
+                    </li>
+                    <% }) %>
+                    <% } else { %>
+                        <li class="list-group-item">No comments yet. Be the first to comment!</li>
+                    <% } %>
+        </ul>
+
+
+       
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+
+    </html>
