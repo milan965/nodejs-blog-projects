@@ -64,9 +64,27 @@
         <hr>
 
         <!--Show Comment-->
-        <ul class="list-group">
+       <div class="row">
+            <div class="col-md-6">
+                <h5>Likes (<%= singleblog.likes.length %>)</h5>
+                <ul class="list-group">
+                    <% singleblog.likes.forEach((val) => { %>
+                        <li class="list-group-item d-flex align-items-center">
+                            <img src="/<%= val.image %>" alt="<%= val.username %>" 
+                                class="rounded-circle me-2" 
+                                style="width:40px; height:40px; object-fit:cover;">
+                            <span><%= val.name %></span>
+                        </li>
+                    <% }) %>
+                </ul>
+            </div>
+
+
+            <div class="col-md-6">
+                <h5>Comments (<%= comments.length %>)</h5>
+                 <ul class="list-group">
             <% if (comments.length> 0) { %>
-                <% comments.forEach(cmt=> { %>
+                <% comments.map(cmt=> { %>
                     <li class="list-group-item d-flex align-items-start">
                         <% if (cmt.user.image) { %>
                             <img src="/<%= cmt.user.image %>" alt="Profile Image" class="rounded-circle me-3"
@@ -91,6 +109,8 @@
                         <li class="list-group-item">No comments yet. Be the first to comment!</li>
                     <% } %>
         </ul>
+            </div>
+       </div>
 
 
        
